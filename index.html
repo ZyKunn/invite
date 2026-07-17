@@ -1,0 +1,248 @@
+<!--
+  页面 HTML 结构
+
+  @author   ZyKun
+  @created  2026-07-15 9:11:49
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Invite</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body>
+
+    <main id="app">
+
+        <!-- 粒子背景 -->
+        <canvas id="bgCanvas"></canvas>
+
+        <section class="scene">
+
+            <div class="scene-stack">
+
+                <div class="scene-head">
+
+                    <h1 class="scene-text">
+
+                        <span id="sceneContent"></span><span id="sceneEmoji" class="scene-emoji"></span>
+
+                    </h1>
+
+                </div>
+
+                <div id="sceneActions" class="scene-actions" hidden aria-hidden="true">
+
+                    <div class="scene-actions-inner">
+
+                        <button id="acceptButton" class="choice-button choice-button-primary" type="button">
+                            😋 听起来不错
+                        </button>
+
+                        <button id="thinkButton" class="choice-button" type="button">
+                            🤔 我再想想
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="sceneCalendar" class="scene-calendar" hidden aria-hidden="true">
+
+                    <div class="calendar">
+
+                        <div class="calendar-header">
+
+                            <button id="calendarPrev" class="calendar-nav" type="button" aria-label="上个月">‹</button>
+
+                            <span id="calendarTitle" class="calendar-title"></span>
+
+                            <button id="calendarNext" class="calendar-nav" type="button" aria-label="下个月">›</button>
+
+                        </div>
+
+                        <div class="calendar-weekdays" aria-hidden="true">
+
+                            <span>日</span>
+                            <span>一</span>
+                            <span>二</span>
+                            <span>三</span>
+                            <span>四</span>
+                            <span>五</span>
+                            <span>六</span>
+
+                        </div>
+
+                        <div id="calendarGrid" class="calendar-grid"></div>
+
+                    </div>
+
+                    <button id="dateConfirmButton" class="choice-button choice-button-primary calendar-confirm" type="button" disabled>
+                        请先选日期 🗓️
+                    </button>
+
+                </div>
+
+                <div id="sceneTime" class="scene-time" hidden aria-hidden="true">
+
+                    <div class="time-picker">
+
+                        <div class="time-picker-frame">
+
+                            <div class="time-picker-highlight" aria-hidden="true"></div>
+
+                            <div class="time-picker-columns">
+
+                                <div id="timeHourColumn" class="time-column" tabindex="0" role="listbox" aria-label="小时"></div>
+
+                                <span class="time-separator" aria-hidden="true">:</span>
+
+                                <div id="timeMinuteColumn" class="time-column" tabindex="0" role="listbox" aria-label="分钟"></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button id="timeConfirmButton" class="choice-button choice-button-primary time-confirm" type="button">
+                        就这个时间。👌
+                    </button>
+
+                </div>
+
+                <div id="sceneFood" class="scene-food" hidden aria-hidden="true">
+
+                    <div class="food-panel">
+
+                        <p class="food-subtitle">选一个，或者告诉我你想吃什么。</p>
+
+                        <div id="foodGrid" class="food-grid">
+
+                            <button type="button" class="food-option" data-value="火锅">
+                                <span class="food-option-emoji">🍲</span>
+                                <span class="food-option-label">火锅</span>
+                            </button>
+
+                            <button type="button" class="food-option" data-value="烤肉">
+                                <span class="food-option-emoji">🥩</span>
+                                <span class="food-option-label">烤肉</span>
+                            </button>
+
+                            <button type="button" class="food-option" data-value="日料">
+                                <span class="food-option-emoji">🍣</span>
+                                <span class="food-option-label">日料</span>
+                            </button>
+
+                            <button type="button" class="food-option" data-value="烧烤">
+                                <span class="food-option-emoji">🔥</span>
+                                <span class="food-option-label">烧烤</span>
+                            </button>
+
+                            <button type="button" class="food-option" data-value="串串">
+                                <span class="food-option-emoji">🍢</span>
+                                <span class="food-option-label">串串</span>
+                            </button>
+
+                            <button type="button" class="food-option" data-value="西餐">
+                                <span class="food-option-emoji">🍝</span>
+                                <span class="food-option-label">西餐</span>
+                            </button>
+
+                        </div>
+
+                        <input id="foodCustomInput" class="food-input" type="text" placeholder="写下你的答案…" maxlength="40" autocomplete="off" spellcheck="false">
+
+                    </div>
+
+                    <button id="foodConfirmButton" class="choice-button choice-button-primary food-confirm" type="button" disabled>
+                        决定啦。✨
+                    </button>
+
+                </div>
+
+                <div id="scenePickup" class="scene-actions scene-actions-pickup" hidden aria-hidden="true">
+
+                    <div class="scene-actions-inner">
+
+                        <p class="pickup-question">要不要我去接你？🚗</p>
+
+                        <div class="pickup-buttons">
+
+                            <button id="pickupYesButton" class="choice-button choice-button-primary" type="button">
+                                😊 好呀
+                            </button>
+
+                            <button id="pickupNoButton" class="choice-button" type="button">
+                                🚶 我自己过去
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div id="sceneSummary" class="scene-summary" hidden aria-hidden="true">
+
+                    <div class="summary-card">
+
+                        <p id="summaryDate" class="summary-row"></p>
+
+                        <p id="summaryTime" class="summary-row"></p>
+
+                        <p id="summaryActivity" class="summary-row"></p>
+
+                        <p id="summaryMeet" class="summary-row"></p>
+
+                    </div>
+
+                    <p id="summaryHint" class="summary-hint">确认没问题的话，把这份安排发给我吧。💬</p>
+
+                    <div class="summary-action">
+
+                        <div id="summaryToast" class="summary-toast" role="status" aria-live="polite"></div>
+
+                        <button id="summaryCopyButton" class="choice-button choice-button-primary summary-copy" type="button">
+                            💬 告诉我
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="sceneError" class="scene-error" role="status" aria-live="polite">
+                <span class="scene-error-icon">🚧</span>
+                <strong>Error 403</strong>
+                <span>开发者暂时关闭了这个功能。</span>
+                <span>建议点击左边，<br>继续主线剧情。🙂</span>
+            </div>
+
+        </section>
+
+        <div id="sceneEnding" class="scene-ending" hidden aria-hidden="true">
+
+            <div id="endingBody" class="ending-body"></div>
+
+            <p id="endingCoda" class="ending-coda">That's all.</p>
+
+        </div>
+
+    </main>
+
+    <script src="./js/scene.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/background.js"></script>
+ </body>
+ </html>
